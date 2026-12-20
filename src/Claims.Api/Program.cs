@@ -4,6 +4,7 @@ using Claims.Application.Interfaces;
 using Claims.Infrastructure.Persistence;
 using Claims.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Claims.Infrastructure.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,7 +13,10 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var connectionString = builder.Configuration.GetConnectionString("ClaimsDatabase");
+var kafkaBootstrapServers = builder.Configuration["Kafka:BootstrapServers"]
+    ?? "localhost:29092";
 
+builder.Services.AddSingleton<IClaimEventPublisher>(new ClaimEventPublisher(kafkaBootstrapServers));
 builder.Services.AddDbContext<ClaimsDbContext>(options => options.UseNpgsql(connectionString));
 
 builder.Services.AddScoped<IClaimRepository, ClaimRepository>();

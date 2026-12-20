@@ -5,14 +5,19 @@ namespace Claims.Application.Claims.Commands;
 public class ApproveClaimHandler
 {
     private readonly IClaimRepository _claimRepository;
+    private readonly IClaimEventPublisher _eventPublisher;
 
     public ApproveClaimHandler(
-        IClaimRepository claimRepository)
+        IClaimRepository claimRepository,
+        IClaimEventPublisher eventPublisher)
     {
         _claimRepository = claimRepository;
+        _eventPublisher = eventPublisher;
     }
 
-    public async Task Handle(ApproveClaimCommand command, CancellationToken cancellationToken = default)
+    public async Task Handle(
+        ApproveClaimCommand command,
+        CancellationToken cancellationToken = default)
     {
         var claim = await _claimRepository.GetByIdAsync(
             command.ClaimId,
@@ -28,6 +33,20 @@ public class ApproveClaimHandler
 
         await _claimRepository.UpdateAsync(
             claim,
+            cancellationToken);
+
+        await _eventPublisher.PublishAsync(
+            "ClaimApproved",
+            claim.Id,
+            new
+            {
+                claim.ClaimNumber,
+                command.OfficerId,
+                command.ApprovedAmount,
+                command.Notes,
+                claim.CurrencyCode,
+                claim.Status
+            },
             cancellationToken);
     }
 }
