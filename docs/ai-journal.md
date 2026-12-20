@@ -119,3 +119,93 @@ Exclude local credentials and development-only configuration from Git.
 AI was used as a development assistant for architecture discussions, implementation guidance, debugging and documentation.
 
 Suggestions were reviewed and tested before being accepted. Implementation decisions were based on the project requirements, simplicity, maintainability and available development time.
+
+## Additional Development Journal – Angular and Kafka Integration
+
+### 1. Angular Frontend
+
+AI assistance was used to implement and troubleshoot the Angular frontend.
+
+Implemented:
+
+- Dashboard with claim statistics.
+- Claims listing and filtering.
+- Claim submission form.
+- Claim details page.
+- Status history display.
+- Claims officer actions.
+
+A routing issue occurred when using routerLink in the claims list. This was resolved by importing RouterLink into the standalone ClaimsList component.
+
+### 2. Claims Officer Workflow
+
+AI assistance helped connect the Angular interface to existing backend endpoints.
+
+Implemented actions:
+
+- Assign claims to officers.
+- Approve claims with an approved amount and notes.
+- Reject claims with a reason.
+
+The workflow was tested through the Angular interface and existing REST APIs.
+
+A demonstration officer ID is currently used. Authentication and role-based authorization remain future improvements.
+
+### 3. Kafka Integration
+
+AI assistance was used to introduce event-driven messaging while preserving Clean Architecture boundaries.
+
+Implementation decisions:
+
+- Apache Kafka deployed using Docker Compose.
+- KRaft mode selected to avoid requiring ZooKeeper.
+- Confluent.Kafka added to Claims.Infrastructure.
+- IClaimEventPublisher defined in Claims.Application.
+- ClaimEventPublisher implemented in Claims.Infrastructure.
+- Dependency injection configured in Claims.Api.
+- Kafka topic: claims.events.
+
+### 4. Domain Events Published
+
+The following events were implemented:
+
+- ClaimSubmitted
+- ClaimApproved
+- ClaimRejected
+
+Each event contains the event type, claim ID, UTC timestamp and relevant claim data.
+
+### 5. Verification
+
+The solution built successfully after the Kafka integration changes.
+
+Kafka console consumer testing confirmed receipt of:
+
+- ClaimSubmitted
+- ClaimApproved
+
+The ClaimRejected publisher was implemented and compiled successfully. Its end-to-end Kafka delivery still requires verification.
+
+### 6. Architecture Trade-offs
+
+REST was retained for synchronous user operations.
+
+Kafka was introduced for asynchronous event distribution.
+
+The current implementation publishes events after database persistence. This leaves a potential consistency gap if Kafka is unavailable.
+
+The Transactional Outbox Pattern was identified as a production improvement.
+
+### 7. AI Usage Reflection
+
+AI assistance was used for:
+
+- Explaining unfamiliar concepts.
+- Generating implementation suggestions.
+- Troubleshooting compilation and integration issues.
+- Reviewing architecture decisions.
+- Creating step-by-step testing instructions.
+
+All generated changes were reviewed, integrated and tested locally.
+
+The developer remains responsible for understanding and validating the implementation.

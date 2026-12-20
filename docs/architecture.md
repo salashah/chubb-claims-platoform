@@ -254,3 +254,109 @@ REST APIs support synchronous user interactions, while Kafka is intended for asy
 PostgreSQL provides persistent relational storage, and Docker Compose simplifies local development.
 
 The architecture is designed to support future enhancements while keeping the initial implementation straightforward and maintainable.
+
+## 8. Frontend Application
+
+The frontend is built using Angular with standalone components.
+
+Implemented features:
+
+- Claims dashboard with summary statistics.
+- Claims listing with search and filtering.
+- Claim submission form.
+- Individual claim details page.
+- Claim status history timeline.
+- Claims officer workflow actions.
+
+The Angular application communicates with the backend through REST APIs using Angular HttpClient.
+
+Local development URL: http://localhost:4200
+
+## 9. Event-Driven Architecture with Kafka
+
+Apache Kafka is used for asynchronous claim event publishing.
+
+The application uses REST APIs for synchronous operations and Kafka for distributing business events to downstream systems.
+
+### Kafka Configuration
+
+- Kafka version: 4.1.1
+- Deployment: Docker Compose
+- Kafka mode: KRaft (without ZooKeeper)
+- External bootstrap server: localhost:29092
+- Topic: claims.events
+- Message format: JSON
+- Message key: Claim ID
+
+### Published Events
+
+| Event          | Trigger                     |
+| -------------- | --------------------------- |
+| ClaimSubmitted | A new claim is submitted    |
+| ClaimApproved  | An officer approves a claim |
+| ClaimRejected  | An officer rejects a claim  |
+
+Each event contains:
+
+- Event type
+- Claim ID
+- UTC occurrence timestamp
+- Event-specific data
+
+### Implementation
+
+The Application layer defines IClaimEventPublisher.
+
+The Infrastructure layer implements this interface through ClaimEventPublisher using Confluent.Kafka.
+
+Dependency injection registers the publisher in the API project.
+
+This keeps Kafka implementation details outside the Application and Domain layers.
+
+### Reliability Considerations
+
+The current implementation publishes events after the PostgreSQL operation succeeds.
+
+This is a basic implementation and does not guarantee atomicity between database persistence and Kafka publishing.
+
+For production, the Transactional Outbox Pattern should be implemented to prevent lost or inconsistent events.
+
+Consumers should also support idempotent processing.
+
+## 10. Local Development
+
+Start PostgreSQL and Kafka:
+
+```powershell
+docker compose up -d
+```
+
+Start the backend:
+
+```powershell
+dotnet run --project src/Claims.Api
+```
+
+Start the Angular frontend:
+
+```powershell
+cd frontend/chubb-claims-ui
+npm start
+```
+
+Applications:
+
+- Angular: http://localhost:4200
+- Backend API: http://localhost:5206
+- Swagger: http://localhost:5206/swagger
+- Kafka external listener: localhost:29092
+
+## 11. Future Improvements
+
+- Implement authentication and role-based authorization.
+- Add claimant-specific access and claim history.
+- Implement the Transactional Outbox Pattern.
+- Add Kafka consumers for downstream processing.
+- Improve validation and automated test coverage.
+- Add structured logging and monitoring.
+- Support configurable officer assignment.
