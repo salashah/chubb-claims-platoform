@@ -1,0 +1,74 @@
+
+<!-- Claims Officer Actions -->
+<section class="details-card officer-actions" *ngIf="claim">
+  <h2>Claims Officer Actions</h2>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <p class="officer-info">
+    Officer ID: {{ officerId }}
+  </p>
+
+  <button
+    type="button"
+    class="action-button assign-button"
+    (click)="assignClaim()"
+    [disabled]="processing || claim.status !== 'Submitted'">
+    Assign Claim
+  </button>
+
+  <div class="action-section">
+    <h3>Approve Claim</h3>
+
+    <label for="approvedAmount">Approved Amount</label>
+    <input
+      id="approvedAmount"
+      type="number"
+      min="0.01"
+      step="0.01"
+      [(ngModel)]="approvedAmount"
+      placeholder="Enter approved amount">
+
+    <label for="approvalNotes">Approval Notes</label>
+    <textarea
+      id="approvalNotes"
+      [(ngModel)]="approvalNotes"
+      placeholder="Enter approval notes">
+    </textarea>
+
+    <button
+      type="button"
+      class="action-button approve-button"
+      (click)="approveClaim()"
+      [disabled]="processing || claim.status !== 'UnderReview'">
+      Approve Claim
+    </button>
+  </div>
+
+  <div class="action-section">
+    <h3>Reject Claim</h3>
+
+    <label for="rejectionReason">Rejection Reason</label>
+    <textarea
+      id="rejectionReason"
+      [(ngModel)]="rejectionReason"
+      placeholder="Explain why this claim is rejected">
+    </textarea>
+
+    <button
+      type="button"
+      class="action-button reject-button"
+      (click)="rejectClaim()"
+      [disabled]="processing || claim.status !== 'UnderReview'">
+      Reject Claim
+    </button>
+  </div>
+
+  <p *ngIf="processing">Processing request...</p>
+</section>

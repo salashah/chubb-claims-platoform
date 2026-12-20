@@ -1,0 +1,156 @@
+
+<div class="submit-page">
+
+  <div class="page-header">
+    <div>
+      <p class="breadcrumb">Workspace / Submit Claim</p>
+      <h1>Submit a New Claim</h1>
+      <p class="subtitle">Enter the claimant and incident details below.</p>
+    </div>
+  </div>
+
+  <form #claimForm="ngForm" (ngSubmit)="submitClaim()" class="form-card">
+
+    <h2>Claimant Information</h2>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="claimantName">Claimant Name *</label>
+        <input
+          id="claimantName"
+          name="claimantName"
+          [(ngModel)]="claim.claimantName"
+          required
+          placeholder="Enter full name">
+      </div>
+
+      <div class="form-group">
+        <label for="claimantEmail">Email Address *</label>
+        <input
+          id="claimantEmail"
+          name="claimantEmail"
+          type="email"
+          [(ngModel)]="claim.claimantEmail"
+          required
+          email
+          placeholder="name@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="marketCode">Market Code *</label>
+        <input
+          id="marketCode"
+          name="marketCode"
+          [(ngModel)]="claim.marketCode"
+          required
+          placeholder="MY">
+      </div>
+
+      <div class="form-group">
+        <label for="policyNumber">Policy Number *</label>
+        <input
+          id="policyNumber"
+          name="policyNumber"
+          [(ngModel)]="claim.policyNumber"
+          required
+          placeholder="Enter policy number">
+      </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Incident Information</h2>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="claimType">Claim Type *</label>
+        <select
+          id="claimType"
+          name="claimType"
+          [(ngModel)]="claim.claimType"
+          required>
+          <option [ngValue]="1">Motor</option>
+          <option [ngValue]="2">Property</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="incidentDate">Incident Date *</label>
+        <input
+          id="incidentDate"
+          name="incidentDate"
+          type="date"
+          [(ngModel)]="claim.incidentDate"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="estimatedAmount">Estimated Amount *</label>
+        <input
+          id="estimatedAmount"
+          name="estimatedAmount"
+          type="number"
+          min="0.01"
+          step="0.01"
+          [(ngModel)]="claim.estimatedAmount"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="currencyCode">Currency *</label>
+        <select
+          id="currencyCode"
+          name="currencyCode"
+          [(ngModel)]="claim.currencyCode"
+          required>
+          <option value="MYR">MYR - Malaysian Ringgit</option>
+          <option value="SGD">SGD - Singapore Dollar</option>
+          <option value="USD">USD - US Dollar</option>
+          <option value="THB">THB - Thai Baht</option>
+        </select>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="description">Incident Description *</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="5"
+          [(ngModel)]="claim.description"
+          required
+          placeholder="Describe what happened...">
+        </textarea>
+      </div>
+
+    </div>
+
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="cancel-button"
+        routerLink="/claims">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="claimForm.invalid || submitting">
+        {{ submitting ? 'Submitting...' : 'Submit Claim' }}
+      </button>
+    </div>
+
+  </form>
+
+</div>

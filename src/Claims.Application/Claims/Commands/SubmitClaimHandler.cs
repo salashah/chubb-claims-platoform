@@ -21,13 +21,19 @@ namespace Claims.Application.Claims.Commands
             await _claimantRepository.AddAsync(claimant, cancellationToken);
             var claimNumber = $"CLM-{DateTime.UtcNow:yyyyMMdd}-{Guid.NewGuid():N}"[..21];
 
+            // The frontend sends a date-only value.
+            // Treat the incident date as midnight UTC.
+            var incidentDateUtc = DateTime.SpecifyKind(
+                command.IncidentDate.Date,
+                DateTimeKind.Utc);
+
             var claim = Claim.Create(
                 claimNumber,
                 claimant.Id,
                 command.PolicyNumber,
                 command.ClaimType,
                 command.Description,
-                command.IncidentDate,
+                incidentDateUtc,
                 command.EstimatedAmount,
                 command.CurrencyCode);
 

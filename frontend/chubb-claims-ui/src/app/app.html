@@ -10,9 +10,15 @@
     <p class="nav-heading">WORKSPACE</p>
 
     <nav>
-      <a href="#" class="nav-link active">▦ Dashboard</a>
-      <a href="#claims" class="nav-link">▤ All Claims</a>
-      <a href="#submit" class="nav-link">＋ Submit Claim</a>
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="nav-link">▦ Dashboard</a>
+
+      <a routerLink="/claims" routerLinkActive="active"
+         class="nav-link">▤ All Claims</a>
+
+      <a routerLink="/submit" routerLinkActive="active"
+         class="nav-link">＋ Submit Claim</a>
     </nav>
   </aside>
 
@@ -26,100 +32,8 @@
       <div class="avatar">CO</div>
     </header>
 
-    <section class="page-heading">
-      <p>Workspace / Dashboard</p>
-      <div class="heading-row">
-        <div>
-          <h1>Claims Dashboard</h1>
-          <p>Monitor and manage insurance claims across the APAC region.</p>
-        </div>
-        <button class="new-claim-button">+ New Claim</button>
-      </div>
-    </section>
-
-    <section class="stats-grid">
-
-      <div class="stat-card">
-        <p>Total Claims</p>
-        <h2>{{ loading ? '...' : totalClaims }}</h2>
-        <span>All submitted claims</span>
-      </div>
-
-      <div class="stat-card">
-        <p>Under Review</p>
-        <h2>{{ loading ? '...' : underReviewClaims }}</h2>
-        <span>Awaiting assessment</span>
-      </div>
-
-      <div class="stat-card">
-        <p>Approved</p>
-        <h2>{{ loading ? '...' : approvedClaims }}</h2>
-        <span>Claims approved</span>
-      </div>
-
-      <div class="stat-card">
-        <p>Rejected</p>
-        <h2>{{ loading ? '...' : rejectedClaims }}</h2>
-        <span>Claims rejected</span>
-      </div>
-
-    </section>
-
-    <section class="claims-section">
-
-      <div class="section-heading">
-        <div>
-          <h2>Recent Claims</h2>
-          <p>Review the latest insurance claims.</p>
-        </div>
-        <a href="#claims">View All Claims →</a>
-      </div>
-
-      <p *ngIf="loading">Loading claims...</p>
-
-      <p *ngIf="errorMessage" class="error-message">
-        {{ errorMessage }}
-      </p>
-
-      <div class="table-container" *ngIf="!loading && !errorMessage">
-
-        <table>
-          <thead>
-            <tr>
-              <th>CLAIM NUMBER</th>
-              <th>CLAIMANT ID</th>
-              <th>CLAIM TYPE</th>
-              <th>AMOUNT</th>
-              <th>STATUS</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr *ngFor="let claim of claims">
-              <td><strong>{{ claim.claimNumber }}</strong></td>
-              <td>{{ claim.claimantId }}</td>
-              <td>{{ claim.claimType }}</td>
-              <td>
-                {{ claim.currencyCode }}
-                {{ claim.estimatedAmount | number:'1.2-2' }}
-              </td>
-              <td>
-                <span class="status-badge"
-                      [ngClass]="claim.status.toLowerCase()">
-                  {{ claim.status }}
-                </span>
-              </td>
-            </tr>
-
-            <tr *ngIf="claims.length === 0">
-              <td colspan="5">No claims found.</td>
-            </tr>
-          </tbody>
-        </table>
-
-      </div>
-
-    </section>
+    <router-outlet></router-outlet>
 
   </main>
+
 </div>

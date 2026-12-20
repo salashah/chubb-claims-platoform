@@ -1,0 +1,178 @@
+
+.claims-page {
+  padding: 10px 0;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.breadcrumb {
+  color: #8792a2;
+  font-size: 12px;
+}
+
+h1 {
+  color: #142c4c;
+  font-size: 27px;
+  margin: 12px 0 8px;
+}
+
+.subtitle {
+  color: #7b8798;
+  font-size: 14px;
+}
+
+.total-count {
+  background: #e8eef6;
+  color: #19385d;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.filter-card,
+.table-card {
+  background: white;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(20, 44, 76, 0.04);
+}
+
+.filter-card {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px;
+}
+
+.search-box,
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+label {
+  font-size: 12px;
+  color: #526176;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 6px;
+  background: white;
+  font-size: 13px;
+  color: #263b56;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #315b8c;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background: #f7f9fc;
+}
+
+th {
+  color: #78869a;
+  font-size: 11px;
+  padding: 15px 12px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 17px 12px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 13px;
+  color: #526176;
+  white-space: nowrap;
+}
+
+td strong {
+  color: #19385d;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  background: #edf0f4;
+  color: #526176;
+}
+
+.status-badge.approved {
+  background: #e3f6eb;
+  color: #18834b;
+}
+
+.status-badge.rejected {
+  background: #fde8e9;
+  color: #c62836;
+}
+
+.status-badge.underreview {
+  background: #fff3d9;
+  color: #a36a00;
+}
+
+.status-badge.submitted {
+  background: #e6efff;
+  color: #285ca8;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 35px;
+  color: #8994a3;
+}
+
+.error-message {
+  color: #c62836;
+}
+
+@media (max-width: 750px) {
+  .filter-card {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+.claim-link {
+  color: #19385d;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.claim-link:hover {
+  color: #315b8c;
+  text-decoration: underline;
+}

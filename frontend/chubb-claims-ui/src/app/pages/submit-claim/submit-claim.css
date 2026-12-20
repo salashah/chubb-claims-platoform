@@ -1,0 +1,159 @@
+
+.submit-page {
+  padding: 10px 0;
+}
+
+.page-header {
+  margin-bottom: 25px;
+}
+
+.breadcrumb {
+  color: #8792a2;
+  font-size: 12px;
+}
+
+h1 {
+  color: #142c4c;
+  font-size: 27px;
+  margin: 12px 0 8px;
+}
+
+.subtitle {
+  color: #7b8798;
+  font-size: 14px;
+}
+
+.form-card {
+  background: white;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 3px 12px rgba(20, 44, 76, .04);
+}
+
+.form-card h2 {
+  color: #19385d;
+  font-size: 17px;
+  margin: 0 0 22px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  color: #526176;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 6px;
+  background: white;
+  color: #263b56;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #315b8c;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #edf0f4;
+  margin: 25px 0;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-button,
+.submit-button {
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cancel-button {
+  background: white;
+  color: #526176;
+  border: 1px solid #dce2ea;
+}
+
+.submit-button {
+  background: #19385d;
+  color: white;
+  border: none;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #28527f;
+}
+
+.submit-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.success-message {
+  padding: 12px;
+  border-radius: 6px;
+  background: #e3f6eb;
+  color: #18834b;
+  font-size: 13px;
+}
+
+.error-message {
+  padding: 12px;
+  border-radius: 6px;
+  background: #fde8e9;
+  color: #c62836;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+}

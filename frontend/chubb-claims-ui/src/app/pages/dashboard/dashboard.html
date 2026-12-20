@@ -1,0 +1,92 @@
+
+<div class="dashboard-page">
+
+  <div class="page-header">
+    <div>
+      <p class="breadcrumb">Workspace / Dashboard</p>
+      <h1>Claims Dashboard</h1>
+      <p class="subtitle">Overview of insurance claims and processing activity.</p>
+    </div>
+
+    <button class="refresh-button" (click)="loadClaims()">
+      Refresh Data
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="message">Loading claims...</div>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <div class="stats-grid" *ngIf="!loading && !errorMessage">
+
+    <div class="stat-card">
+      <p>Total Claims</p>
+      <h2>{{ totalClaims }}</h2>
+      <span>All submitted claims</span>
+    </div>
+
+    <div class="stat-card">
+      <p>Under Review</p>
+      <h2>{{ underReviewClaims }}</h2>
+      <span>Currently being reviewed</span>
+    </div>
+
+    <div class="stat-card">
+      <p>Approved</p>
+      <h2>{{ approvedClaims }}</h2>
+      <span>Successfully approved</span>
+    </div>
+
+    <div class="stat-card">
+      <p>Rejected</p>
+      <h2>{{ rejectedClaims }}</h2>
+      <span>Claims not approved</span>
+    </div>
+
+  </div>
+
+  <div class="table-card" *ngIf="!loading && !errorMessage">
+
+    <div class="table-heading">
+      <div>
+        <h2>Recent Claims</h2>
+        <p>Latest claims received by the system.</p>
+      </div>
+
+      <a routerLink="/claims" class="view-all">View All Claims →</a>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>CLAIM NUMBER</th>
+            <th>POLICY NUMBER</th>
+            <th>CLAIM TYPE</th>
+            <th>AMOUNT</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let claim of claims">
+            <td><strong>{{ claim.claimNumber }}</strong></td>
+            <td>{{ claim.policyNumber }}</td>
+            <td>{{ claim.claimType }}</td>
+            <td>{{ claim.currencyCode }} {{ claim.estimatedAmount | number:'1.2-2' }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="claim.status.toLowerCase()">
+                {{ claim.status }}
+              </span>
+            </td>
+          </tr>
+
+          <tr *ngIf="claims.length === 0">
+            <td colspan="5" class="empty-state">No claims found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>
