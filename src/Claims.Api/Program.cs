@@ -1,0 +1,43 @@
+using Claims.Application.Claims.Commands;
+using Claims.Application.Claims.Queries;
+using Claims.Application.Interfaces;
+using Claims.Infrastructure.Persistence;
+using Claims.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var connectionString = builder.Configuration.GetConnectionString("ClaimsDatabase");
+
+builder.Services.AddDbContext<ClaimsDbContext>(options => options.UseNpgsql(connectionString));
+
+builder.Services.AddScoped<IClaimRepository, ClaimRepository>();
+builder.Services.AddScoped<IClaimantRepository, ClaimantRepository>();
+builder.Services.AddScoped<SubmitClaimHandler>();
+builder.Services.AddScoped<GetAllClaimsHandler>();
+builder.Services.AddScoped<GetClaimByIdHandler>();
+builder.Services.AddScoped<AssignClaimHandler>();
+builder.Services.AddScoped<ApproveClaimHandler>();
+builder.Services.AddScoped<RejectClaimHandler>();
+
+// Add services to the container.
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+// builder.Services.AddOpenApi();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+
+app.Run();

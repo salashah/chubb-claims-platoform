@@ -1,0 +1,25 @@
+# .NET build files
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+src/Claims.Api/appsettings.Development.json
