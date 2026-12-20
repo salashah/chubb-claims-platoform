@@ -24,9 +24,15 @@ builder.Services.AddScoped<AssignClaimHandler>();
 builder.Services.AddScoped<ApproveClaimHandler>();
 builder.Services.AddScoped<RejectClaimHandler>();
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-// builder.Services.AddOpenApi();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AngularApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
@@ -37,6 +43,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("AngularApp");
 app.UseAuthorization();
 app.MapControllers();
 
