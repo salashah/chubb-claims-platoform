@@ -1,152 +1,125 @@
 
-<div class="app-shell">
+<div class="app-container">
+
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-mark">C</div>
-      <div>
-        <h2>CHUBB</h2>
-        <span>Claims Management</span>
-      </div>
+      <h2>CHUBB</h2>
+      <p>Claims Management</p>
     </div>
 
-    <div class="nav-label">WORKSPACE</div>
+    <p class="nav-heading">WORKSPACE</p>
 
     <nav>
-      <a class="nav-item active" href="#">
-        <span>▦</span> Dashboard
-      </a>
-      <a class="nav-item" href="#claims">
-        <span>▤</span> All Claims
-      </a>
-      <a class="nav-item" href="#submit">
-        <span>＋</span> Submit Claim
-      </a>
+      <a href="#" class="nav-link active">▦ Dashboard</a>
+      <a href="#claims" class="nav-link">▤ All Claims</a>
+      <a href="#submit" class="nav-link">＋ Submit Claim</a>
     </nav>
-
-    <div class="sidebar-footer">
-      <div class="avatar">CO</div>
-      <div>
-        <strong>Claims Officer</strong>
-        <small>APAC Operations</small>
-      </div>
-    </div>
   </aside>
 
   <main class="main-content">
+
     <header class="topbar">
       <div>
-        <span class="breadcrumb">Workspace / Dashboard</span>
-        <h1>Claims Dashboard</h1>
+        <strong>Claims Officer</strong>
+        <span>APAC Operations</span>
       </div>
-      <div class="topbar-right">
-        <span class="region">APAC Region</span>
-        <div class="avatar">CO</div>
-      </div>
+      <div class="avatar">CO</div>
     </header>
 
-    <section class="welcome">
-      <div>
-        <h2>Welcome to Claims Management</h2>
-        <p>Monitor and manage insurance claims across the APAC region.</p>
+    <section class="page-heading">
+      <p>Workspace / Dashboard</p>
+      <div class="heading-row">
+        <div>
+          <h1>Claims Dashboard</h1>
+          <p>Monitor and manage insurance claims across the APAC region.</p>
+        </div>
+        <button class="new-claim-button">+ New Claim</button>
       </div>
-      <button class="primary-button" type="button">
-        + New Claim
-      </button>
     </section>
 
     <section class="stats-grid">
-      <article class="stat-card">
-        <div class="stat-heading">
-          <span>Total Claims</span>
-          <span class="stat-icon blue">▤</span>
-        </div>
-        <h2>128</h2>
-        <p>All submitted claims</p>
-      </article>
 
-      <article class="stat-card">
-        <div class="stat-heading">
-          <span>Under Review</span>
-          <span class="stat-icon orange">◷</span>
-        </div>
-        <h2>42</h2>
-        <p>Awaiting assessment</p>
-      </article>
+      <div class="stat-card">
+        <p>Total Claims</p>
+        <h2>{{ loading ? '...' : totalClaims }}</h2>
+        <span>All submitted claims</span>
+      </div>
 
-      <article class="stat-card">
-        <div class="stat-heading">
-          <span>Approved</span>
-          <span class="stat-icon green">✓</span>
-        </div>
-        <h2>65</h2>
-        <p>Claims approved</p>
-      </article>
+      <div class="stat-card">
+        <p>Under Review</p>
+        <h2>{{ loading ? '...' : underReviewClaims }}</h2>
+        <span>Awaiting assessment</span>
+      </div>
 
-      <article class="stat-card">
-        <div class="stat-heading">
-          <span>Rejected</span>
-          <span class="stat-icon red">×</span>
-        </div>
-        <h2>21</h2>
-        <p>Claims rejected</p>
-      </article>
+      <div class="stat-card">
+        <p>Approved</p>
+        <h2>{{ loading ? '...' : approvedClaims }}</h2>
+        <span>Claims approved</span>
+      </div>
+
+      <div class="stat-card">
+        <p>Rejected</p>
+        <h2>{{ loading ? '...' : rejectedClaims }}</h2>
+        <span>Claims rejected</span>
+      </div>
+
     </section>
 
-    <section class="claims-section" id="claims">
+    <section class="claims-section">
+
       <div class="section-heading">
         <div>
           <h2>Recent Claims</h2>
           <p>Review the latest insurance claims.</p>
         </div>
-        <button class="secondary-button" type="button">
-          View All Claims →
-        </button>
+        <a href="#claims">View All Claims →</a>
       </div>
 
-      <div class="table-container">
+      <p *ngIf="loading">Loading claims...</p>
+
+      <p *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </p>
+
+      <div class="table-container" *ngIf="!loading && !errorMessage">
+
         <table>
           <thead>
             <tr>
               <th>CLAIM NUMBER</th>
-              <th>CLAIMANT</th>
+              <th>CLAIMANT ID</th>
               <th>CLAIM TYPE</th>
               <th>AMOUNT</th>
               <th>STATUS</th>
             </tr>
           </thead>
+
           <tbody>
-            <tr>
-              <td class="claim-number">CLM-20261220-001</td>
-              <td>Sample Claimant</td>
-              <td>Motor</td>
-              <td>MYR 5,000.00</td>
-              <td><span class="status review">Under Review</span></td>
+            <tr *ngFor="let claim of claims">
+              <td><strong>{{ claim.claimNumber }}</strong></td>
+              <td>{{ claim.claimantId }}</td>
+              <td>{{ claim.claimType }}</td>
+              <td>
+                {{ claim.currencyCode }}
+                {{ claim.estimatedAmount | number:'1.2-2' }}
+              </td>
+              <td>
+                <span class="status-badge"
+                      [ngClass]="claim.status.toLowerCase()">
+                  {{ claim.status }}
+                </span>
+              </td>
             </tr>
-            <tr>
-              <td class="claim-number">CLM-20261220-002</td>
-              <td>Sample Customer</td>
-              <td>Property</td>
-              <td>MYR 12,500.00</td>
-              <td><span class="status approved">Approved</span></td>
-            </tr>
-            <tr>
-              <td class="claim-number">CLM-20261220-003</td>
-              <td>Sample Policyholder</td>
-              <td>Motor</td>
-              <td>MYR 2,800.00</td>
-              <td><span class="status rejected">Rejected</span></td>
-            </tr>
-            <tr>
-              <td class="claim-number">CLM-20261220-004</td>
-              <td>Sample Customer</td>
-              <td>Property</td>
-              <td>MYR 8,000.00</td>
-              <td><span class="status submitted">Submitted</span></td>
+
+            <tr *ngIf="claims.length === 0">
+              <td colspan="5">No claims found.</td>
             </tr>
           </tbody>
         </table>
+
       </div>
-      <p class="demo-note">Design preview only — sample figures and claims will be replaced with live API data.</p>
+
     </section>
+
   </main>
 </div>
